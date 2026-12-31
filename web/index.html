@@ -24,10 +24,10 @@
       <h1 id="headline">Show the bug.<br><em>Get repro steps.</em></h1>
       <p class="lead">Reproduce a UI bug once. Explain what you expected while ReproCam drafts an issue with steps and a screenshot.</p>
       <div class="actions">
-        <button class="primary" id="sample"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z" fill="currentColor"/></svg>Try the sample</button>
-        <button data-setup>Set up live capture <span aria-hidden="true">→</span></button>
+        <button class="primary" data-setup>Set up live capture <span aria-hidden="true">→</span></button>
+        <button id="sample">Try the sample</button>
       </div>
-      <p class="hint">Simulated sample · No key, mic or screen sharing</p>
+      <p class="hint">Live capture uses your ModelBest key. Type or speak. The sample is simulated.</p>
     </div>
     <div class="scene" aria-label="Illustrated example of the Parcelboard bug" role="group">
       <div class="scene-top"><span>PARCELBOARD / EXAMPLE</span><button id="replay" title="Replay the illustrated click"><span aria-hidden="true">↻</span> Replay</button></div>
@@ -63,11 +63,19 @@
           <section class="panel" id="setup" hidden>
             <h3>Live capture · 45 seconds max</h3>
             <p>Use only apps you own or have permission to test. Close private tabs and hide sensitive data. Confirm free credit before starting.</p>
-            <label for="source">Visual source + microphone</label>
-            <select id="source"><option value="fixture">Built-in QA sandbox</option><option value="screen">Selected screen / tab</option><option value="camera">Camera</option></select>
+            <label for="source">Visual source</label>
+            <select id="source"><option value="fixture">Built-in QA sandbox</option><option value="pair">Captured-screen replay · Two local images</option><option value="screen">Selected screen / tab</option><option value="camera">Camera</option></select>
+            <div id="files" hidden>
+              <p class="hint">Choose two authorized screenshots. Preview locally before starting. Only the selected image is sent each second during replay. No live screen sharing.</p>
+              <label class="include"><input type="checkbox" id="reference"> Compare observed and expected views</label>
+              <label for="beforeFile" id="firstLabel">Before · JPEG or PNG</label><input id="beforeFile" type="file" accept="image/jpeg,image/png">
+              <label for="afterFile" id="secondLabel">After · JPEG or PNG</label><input id="afterFile" type="file" accept="image/jpeg,image/png">
+            </div>
+            <label for="inputMode">How will you describe the bug?</label>
+            <select id="inputMode"><option value="typed">Type messages · No microphone</option><option value="voice">Speak · Microphone on</option></select>
             <label for="key">ModelBest API key</label>
             <input id="key" type="password" placeholder="Your key" autocomplete="off" spellcheck="false" aria-describedby="keyHint">
-            <p class="hint" id="keyHint">Your key stays in memory and goes directly to ModelBest. After confirmation, ModelBest receives one frame and one second of mic audio each second.</p>
+            <p class="hint" id="keyHint">Your key stays in memory and goes directly to ModelBest. After confirmation, ModelBest receives one frame per second. <span id="modeHint"></span></p>
             <button id="start" class="primary" aria-describedby="keyHint status">Start live capture</button>
           </section>
           <section class="panel">
@@ -77,6 +85,10 @@
               <canvas id="capture" width="640" height="360" aria-label="Capture image"></canvas>
               <button hidden id="canvasAction" aria-label="Mark delivered in sandbox" tabindex="-1"></button>
             </div>
+            <div id="pairControls" hidden>
+              <div class="actions"><button id="showBefore">Show before</button><button id="showAfter">Show after</button></div>
+              <p class="hint" id="selection" role="status"></p>
+            </div>
             <div id="fixtureControls">
               <output id="counts" aria-live="polite"></output>
               <div class="actions"><button id="fixtureAction">Mark delivered</button><button id="fixtureReset">Reset</button></div>
@@ -84,14 +96,26 @@
             </div>
             <p id="status" role="status">Ready · not connected</p>
             <div id="comparison" hidden><h3>Compare the click</h3><output id="compareCounts" aria-live="polite"></output><p>Switch between the original sample states. The report keeps the after screenshot.</p><div class="actions"><button id="beforeClick" aria-pressed="false">Before · 0</button><button id="afterClick" aria-pressed="true">After · 2</button></div></div>
+            <section id="operator" hidden>
+              <div class="row"><h3>Typed messages</h3><span id="messageCount">0 sent</span></div>
+              <div id="messages" aria-live="polite"></div>
+              <label for="message">Describe the bug or send a correction</label>
+              <textarea id="message" rows="2" maxlength="600" autocomplete="off" placeholder="I clicked once. The count should increase by one."></textarea>
+              <div class="row"><span class="hint">No microphone · Keep private data out</span><button class="primary" id="sendMessage" disabled>Send to model</button></div>
+            </section>
             <div id="signal" hidden>
-              <div class="row"><h3 id="streamTag">Live speech + tools</h3><span>Units sent <b id="units">0</b> · Audio chunks <b id="audioCount">0</b></span></div>
+              <div class="row"><h3 id="streamTag">Live speech + tools</h3><span>Units sent <b id="units">0</b> · Committed <b id="committed">0</b> · Audio chunks <b id="audioCount">0</b></span></div>
               <div id="transcript" aria-live="polite"></div><div id="timeline"></div>
             </div>
           </section>
         </div>
         <section class="panel" id="issue" tabindex="-1">
           <div class="row"><h3>Local issue draft</h3><span class="tag" id="draftTag">Review first</span></div>
+          <section hidden id="proof" aria-label="Session evidence">
+            <strong id="connection"></strong>
+            <div id="modelProof"></div><div id="configProof"></div>
+            <div id="receipts"></div><div id="frameProof"></div>
+          </section>
           <div id="reportEmpty"><h3>What should have happened?</h3><p>Try <strong>Mark delivered</strong> once. Compare the total with your click count. Load the prewritten sample to see how to report the mismatch, or start a live session to describe your own bug.</p></div>
           <div id="report" hidden>
             <p class="hint" id="origin"></p>

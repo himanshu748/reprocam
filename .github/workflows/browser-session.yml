@@ -1,0 +1,65 @@
+name: Browser session proof
+on:
+  workflow_dispatch:
+    inputs:
+      live_browser:
+        description: "I verified free credit and authorize one ModelBest browser session (35 seconds max)"
+        type: boolean
+        required: true
+        default: false
+      demo:
+        description: "Local synthetic UI only"
+        type: choice
+        options:
+          - devswarm
+          - parcelboard
+        default: devswarm
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Require main and a fresh manual run for real inference
+        if: inputs.live_browser && (github.ref != 'refs/heads/main' || github.run_attempt != '1')
+        run: exit 1
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - name: Offline consent, correction and receipt checks
+        run: |
+          node scripts/browser-session.cjs
+          node scripts/browser-session.cjs --pair demo/devswarm/before.jpg demo/devswarm/after.jpg demo/devswarm/request.txt
+      - name: One bounded ModelBest browser connection
+        id: session
+        if: inputs.live_browser && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+        env:
+          MODELBEST_API_KEY: ${{ secrets.MODELBEST_API_KEY }}
+          REPROCAM_FREE_CREDIT_CONFIRMED: 'true'
+          DEMO: ${{ inputs.demo }}
+        shell: bash
+        run: |
+          args=()
+          case "$DEMO" in
+            devswarm) args=(--pair demo/devswarm/before.jpg demo/devswarm/after.jpg demo/devswarm/request.txt) ;;
+            parcelboard) ;;
+            *) exit 2 ;;
+          esac
+          timeout --signal=KILL 75s node scripts/browser-session.cjs --live "${args[@]}"
+      - name: Upload only checked browser frames and sanitized statistics
+        if: always() && inputs.live_browser && (steps.session.outcome == 'success' || steps.session.outcome == 'failure') && hashFiles('browser-evidence/receipt.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-session-proof
+          path: |
+            browser-evidence/frame-*.jpg
+            browser-evidence/receipt.json
+          retention-days: 7
+          if-no-files-found: error

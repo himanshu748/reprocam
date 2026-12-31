@@ -1,0 +1,20 @@
+{
+  "repo": "himanshu748/devswarm",
+  "tested_commit": "d65856b6a77f5ae38e660168a147a87df9050033",
+  "issue": "https://github.com/himanshu748/devswarm/issues/133",
+  "scenario": "Actual pinned DevSwarm UI loaded locally, read-only synthetic saved-project and delayed GET plan responses. No production request, credentials, generated code, or model call. Open ALPHA, close, open BETA, resolve BETA, then resolve ALPHA.",
+  "before": {
+    "title": "beta-notifications",
+    "summary": "BETA — Notifications: manage alerts and delivery settings."
+  },
+  "after": {
+    "title": "beta-notifications",
+    "summary": "ALPHA — Billing: manage invoices and payments."
+  },
+  "viewport": {
+    "width": 640,
+    "height": 360
+  },
+  "requests": "No network outside loopback",
+  "source": "ui/app.html showPlan()"
+}

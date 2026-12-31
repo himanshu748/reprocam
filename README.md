@@ -27,11 +27,19 @@ The draft lives in the tab. Save a copy before reloading or replacing it. ReproC
 Use only apps you own or have permission to test. Hide credentials, chats and private data before sharing.
 
 1. Choose **Set up live capture**. Pick a screen or tab on desktop, a camera on supported devices, or the local sandbox. Device and browser support varies.
-2. Enter your own ModelBest key, check your free credit, then choose **Start live capture**. Confirm the source and microphone sharing. Allow the requested browser permissions.
+2. Choose **Type messages** or **Speak**. Enter your own ModelBest key, check free credit, choose **Start live capture** and confirm the source and input mode. Allow the requested browser permissions.
 3. Once connected, reproduce the problem and describe what should happen. For example, “I clicked once. The total should be one, but it jumped to two.” If the model proposes a draft, you can ask for a correction.
 4. Choose **Stop session** and review the draft and selected frame. Editing also stops capture. Check the export before sharing it yourself.
 
-Live sessions use the official ModelBest MiniCPM-o 5.5 Realtime API in FC duplex mode. The browser sends a 640 × 360 JPEG and one second of microphone audio per unit for up to 45 seconds. Your key stays in memory and goes directly to ModelBest. No credential relay, account system or local key storage is involved. The model can return speech and propose revisions via the local `draft_issue` tool. Omitting a screenshot from JSON affects the local export only. Live frames have already gone to ModelBest.
+Live sessions use the official ModelBest MiniCPM-o 5.5 Realtime API in FC duplex mode. Every second the browser sends a 640 × 360 JPEG and 16 kHz PCM. Voice mode sends microphone audio for up to 45 seconds. Typed mode sends silent audio for up to 35 seconds, with each message delivered separately when you choose **Send to model**. It never requests a microphone. Your key stays in memory and goes directly to ModelBest. No credential relay, account system or local key storage is involved. The model can return speech and propose revisions via the local `draft_issue` tool. Omitting a screenshot from JSON affects the local export only. Live frames have already gone to ModelBest.
+
+## Compare two captured screens
+
+Choose **Set up live capture → Captured-screen replay**. Select two authorized, sanitized JPEG or PNG files. Check **Compare observed and expected views** when the second image is a reference. Preview both locally. Starting the session resets the selection to the first image. After at least one unit, show the second image and describe what you saw. Send a correction to request a new draft.
+
+The browser displays provider session details, a shortened local SHA-256 digest of the session ID when available, committed units, message receipts, draft revisions and tool-result receipts. Acknowledgement means the service consumed an event. Check the actual wording and selected frame yourself. A reference image may show the expected state instead of the defect. If connection fails the app returns to setup, clears the key and shows the failure. No automatic retry occurs.
+
+The [DevSwarm #133 replay](demo/devswarm/proof.json) uses two chronological Chromium captures of the [Plan Inspector UI at d65856b](https://github.com/himanshu748/devswarm/blob/d65856b6a77f5ae38e660168a147a87df9050033/ui/app.html). The local test used read-only synthetic responses. It opened ALPHA, closed it and opened BETA. [Before](demo/devswarm/before.jpg) shows BETA after its response arrived. [After](demo/devswarm/after.jpg) shows ALPHA billing details under the unchanged beta-notifications title after the delayed ALPHA response. No production service or microphone was involved in capturing these views.
 
 ## Run receipt
 
@@ -57,6 +65,15 @@ npm run browser-test
 ```
 
 The browser suite runs on loopback, blocks external requests, checks sample exports and cancelled consent, and produces screenshots and fresh sandbox frames. It does not use the model. The manually triggered **Verify ReproCam** workflow defaults to offline tests. Its optional `real_model` input requires verified free credit and a configured `MODELBEST_API_KEY` repository secret for one bounded 36-unit scripted replay without retries.
+
+The separate **Browser session proof** workflow defaults to offline tests. For a local offline check run
+
+```sh
+node scripts/browser-session.cjs
+node scripts/browser-session.cjs --pair demo/devswarm/before.jpg demo/devswarm/after.jpg demo/devswarm/request.txt
+```
+
+The pair arguments are two local image paths and a text file containing the request. Use `--reference` only when the second image shows expected behavior. The DevSwarm pair is chronological. Mock frames are marked and never uploaded. The workflow’s optional `live_browser` switch requires verified credit, a fresh manual run on main, and the repository secret. It allows one connection with a 35-second input cap and a 75-second wall limit. Credit availability is a manual check. Only reviewed synthetic inputs belong in this workflow. Its artifacts contain screen captures of the actual local UI after key clearing and a sanitized receipt. Check `completed`, the stop reason, receipt counts, frame selection and the visible draft before citing a result. Neither browser workflow mode uses a microphone.
 
 [ModelBest API documentation](https://platform.modelbest.ai/console/docs/api/o5_5) · [OpenBMB challenge](https://openbmb.cn/docs/en/community/minicpm-o-5-5-innovation-challenge)
 

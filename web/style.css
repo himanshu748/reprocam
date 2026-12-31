@@ -218,3 +218,31 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(
   .demo #issue{grid-column:2;grid-row:1}
   .demo #controls{grid-column:1;grid-row:1}
 }
+
+#operator{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+#operator .row{gap:8px}
+#messages{max-height:112px;overflow:auto;white-space:pre-wrap;font-size:14px}
+#messages p{padding:8px 12px;border-radius:9px;background:#f4efe7;margin-top:8px}
+#studio.active #timeline{max-height:48px}
+#studio.active #transcript{max-height:80px}
+#studio.active #fixtureControls .hint{display:none}
+#studio.active #controls>.panel{margin-top:0}
+#studio.active #stop{position:static;box-shadow:none}
+@media(max-width:830px){#studio.active #stop{position:fixed;bottom:10px;right:12px}}
+
+#proof{font:13px/1.55 var(--mono);background:#f2f3ed;border-radius:10px;padding:12px;margin-top:12px}
+#proof strong{color:#285843}
+#frameProof{color:#8d371c}
+#studio.active #operator .row{margin-top:6px}
+#studio.active #operator label{margin-top:8px}
+#studio.active #messages{max-height:90px}
+#studio.active #status{margin-top:8px}
+#studio.active #fixtureControls .actions{margin-top:6px}
+#studio.active #signal{margin-top:8px}
+#studio.active .section-head{margin-bottom:14px}
+#studio.active{padding:20px 0}
+#studio.active #transcript{font-size:15px}
+
+#studio.active #loadSample{display:none}
+#studio.active #message{min-height:82px}
+#studio.active #messages{max-height:146px}
