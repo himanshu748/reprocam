@@ -1,0 +1,34 @@
+{
+  "source": "ModelBest browser tool proposals",
+  "reviewerSelectedUnit": null,
+  "drafts": [
+    {
+      "title": "ALPHA Billing content replaces BETA Notifications after closing ALPHA",
+      "observed": "The panel title remains beta-notifications, but the body displays ALPHA Billing content including Billing dashboard, Invoices, and Payments tabs.",
+      "expected": "The BETA Notifications content should remain visible after closing ALPHA.",
+      "steps": [
+        "Open ALPHA Billing",
+        "Close ALPHA while loading",
+        "Open BETA Notifications and keep BETA open",
+        "Wait for the delayed ALPHA response"
+      ],
+      "severity": "medium",
+      "evidence_unit": 5,
+      "revision": 1
+    },
+    {
+      "title": "ALPHA Billing content replaces BETA Notifications after closing ALPHA",
+      "observed": "The panel title remains beta-notifications, but the body displays ALPHA Billing content including Billing dashboard, Invoices, and Payments tabs.",
+      "expected": "The BETA Notifications content should remain visible after closing ALPHA.",
+      "steps": [
+        "Open ALPHA",
+        "Close ALPHA while it loads",
+        "Open BETA and keep it open",
+        "Wait for the delayed ALPHA response"
+      ],
+      "severity": "low",
+      "evidence_unit": 5,
+      "revision": 2
+    }
+  ]
+}

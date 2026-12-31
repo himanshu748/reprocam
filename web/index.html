@@ -27,7 +27,8 @@
         <button class="primary" data-setup>Set up live capture <span aria-hidden="true">→</span></button>
         <button id="sample">Try the sample</button>
       </div>
-      <p class="hint">Live capture uses your ModelBest key. Type or speak. The sample is simulated.</p>
+      <p class="hint">Live capture uses your ModelBest key. The simulated sample needs no key or mic.</p>
+      <a class="case-jump" href="#receipt">See the guided DevSwarm #133 replay <span aria-hidden="true">↓</span></a>
     </div>
     <div class="scene" aria-label="Illustrated example of the Parcelboard bug" role="group">
       <div class="scene-top"><span>PARCELBOARD / EXAMPLE</span><button id="replay" title="Replay the illustrated click"><span aria-hidden="true">↻</span> Replay</button></div>
@@ -150,20 +151,55 @@
     </div>
   </section>
   <section class="wrap proof" id="receipt" aria-labelledby="proofHeading">
-    <p class="eyebrow">RUN RECEIPT / 31 DEC 2026</p>
-    <h2 id="proofHeading">One click. Two deliveries.</h2>
-    <p>In a separate scripted replay, ModelBest’s hosted MiniCPM-o 5.5 saw these frames from the intentionally broken Parcelboard sandbox. The operator sent typed instructions with silent PCM audio. This run did not test live microphone input.</p>
-    <div class="frames">
-      <figure><figcaption>Before · 0 deliveries</figcaption><a href="receipt/before.jpg"><img src="receipt/before.jpg" width="640" height="360" alt="Parcelboard before the click, with 0 clicks and 0 delivered"></a></figure>
-      <figure><figcaption>After · 1 click, 2 deliveries</figcaption><a href="receipt/after.jpg"><img src="receipt/after.jpg" width="640" height="360" alt="Parcelboard after one click, showing 2 delivered"></a></figure>
+    <div class="row case-header">
+      <p class="eyebrow">GUIDED BROWSER REPLAY · 31 DEC 2026</p>
+      <a href="https://github.com/himanshu748/devswarm/issues/133">DevSwarm #133</a>
     </div>
-    <div class="row record">
-      <div><strong>36/36</strong> visual + PCM units committed</div><div><strong>2</strong> draft revisions</div><div><strong>5</strong> model speech chunks</div>
+    <h2 id="proofHeading">Right title. Wrong project.</h2>
+    <p>Close ALPHA while it loads, then open BETA. When ALPHA’s response arrives late, the title still says <strong>beta-notifications</strong> but the panel shows billing details.</p>
+    <div class="frames comparison">
+      <figure>
+        <figcaption>Before <span>BETA shows notifications</span></figcaption>
+        <a href="receipt/devswarm/before.jpg"><img src="receipt/devswarm/before.jpg" width="640" height="360" alt="Open full before screenshot. The beta-notifications panel shows BETA alerts and delivery settings."></a>
+      </figure>
+      <figure>
+        <figcaption>After <span>BETA shows ALPHA billing</span></figcaption>
+        <a href="receipt/devswarm/after.jpg"><img src="receipt/devswarm/after.jpg" width="640" height="360" alt="Open full after screenshot. The same beta-notifications title now sits above ALPHA invoices and payments."></a>
+      </figure>
     </div>
-    <h3>Model output · revision 2</h3>
-    <blockquote>“After clicking Mark delivered once, the delivered count increased from zero to two and clicks registered as one.”</blockquote>
-    <p>A typed correction changed severity from <a href="receipt/draft-1.json">medium (v1)</a> to <a href="receipt/draft-2.json">low (v2)</a>. Both drafts referenced frame 1, before the click. The count was correct, but the screenshot needed review.</p>
-    <p><a href="https://github.com/himanshu748/reprocam/actions/runs/52935349052">Workflow #52935349052<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14"><path d="M2 12 12 2M3 2h9v9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a> · <a href="https://github.com/himanshu748/reprocam/commit/dbd46e9e18eee218f2552c6d34c776cc85a5303e">Tested commit dbd46e9<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14"><path d="M2 12 12 2M3 2h9v9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></p>
+    <div class="case-result">
+      <div>
+        <p class="eyebrow">MODEL DRAFT · REVISION 2</p>
+        <blockquote>“The panel title remains beta-notifications, but the body displays ALPHA Billing content including Billing dashboard, Invoices, and Payments tabs.”</blockquote>
+        <a href="receipt/devswarm/frame-064.jpg">View the final ReproCam screen</a>
+      </div>
+      <div>
+        <h3>What the operator supplied</h3>
+        <p>Typed prompts supplied the steps, the mismatch and the exact screenshot to use (unit 5). The model drafted the report and changed severity from medium to low on request. Both drafts passed 9/9 wording and evidence checks.</p>
+        <p>The <a href="https://github.com/himanshu748/reprocam/actions/runs/52943835312">first attempt</a> picked an earlier screenshot and incorrectly said BETA was closed. This second run tested guided drafting and revision.</p>
+      </div>
+    </div>
+    <div class="row case-links">
+      <a class="run-link" href="https://github.com/himanshu748/reprocam/actions/runs/52945196153">View run #52945196153</a>
+      <a href="receipt/devswarm/drafts.json">Both drafts</a>
+      <a href="receipt/devswarm/receipt.json">Prompts &amp; receipt</a>
+      <a href="receipt/devswarm/proof.json">Capture setup</a>
+    </div>
+    <p class="method">We captured the local DevSwarm UI before and after a delayed, synthetic read-only API response. The browser sent both images in order to ModelBest with silent PCM. No production traffic, microphone input or returned speech.</p>
+    <details id="sessionFacts">
+      <summary>ModelBest session · 32 of 33 units committed</summary>
+      <p>ModelBest’s official Realtime API acknowledged both typed messages and both tool results. The browser requested <code>MiniCPM-o-5.5</code> in Omni mode with function calling. The provider returned null for model, mode and function calling. No reviewer changed the frame.</p>
+      <a href="https://github.com/himanshu748/reprocam/actions/runs/52945196153/artifacts/18321192593">Original artifact #18321192593</a> · <a href="https://github.com/himanshu748/reprocam/commit/e14f210fc2d0bfac61f0e47ad0341285bea6a74d">ReproCam e14f210</a>
+    </details>
+    <details id="parcelReceipt">
+      <summary>Separate API replay · Parcelboard</summary>
+      <p>One click raised the delivery count from 0 to 2. In this scripted sandbox run, ModelBest’s MiniCPM-o 5.5 committed 36/36 units with typed prompts and silent PCM, and returned five speech chunks. Both drafts described the count correctly but chose unit 1, before the click. The after image first appeared at unit 5.</p>
+      <p><a href="https://github.com/himanshu748/reprocam/actions/runs/52935349052">Run #52935349052</a> · <a href="https://github.com/himanshu748/reprocam/commit/dbd46e9e18eee218f2552c6d34c776cc85a5303e">Commit dbd46e9</a> · <a href="receipt/draft-1.json">Medium draft</a> · <a href="receipt/draft-2.json">Low draft</a></p>
+      <div class="frames">
+        <figure><figcaption>Before · 0 deliveries</figcaption><a href="receipt/before.jpg"><img src="receipt/before.jpg" width="640" height="360" alt="Parcelboard before the click, with 0 clicks and 0 delivered"></a></figure>
+        <figure><figcaption>After · 1 click, 2 deliveries</figcaption><a href="receipt/after.jpg"><img src="receipt/after.jpg" width="640" height="360" alt="Parcelboard after one click, showing 2 delivered"></a></figure>
+      </div>
+    </details>
   </section>
 </main>
 <footer class="wrap row"><span>ReproCam · Independent developer tool</span><a href="https://platform.modelbest.ai/console/docs/api/o5_5">ModelBest API docs<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14"><path d="M2 12 12 2M3 2h9v9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a><a href="#top">Back to top ↑</a></footer>

@@ -1,10 +1,35 @@
 # ReproCam
 
-**Show the bug. Get repro steps.** You clicked **Mark delivered** once and the count jumped from 0 to 2. Now someone asks for exact steps, expected behavior and a screenshot. ReproCam turns a screen or camera walkthrough into a local issue draft you can check, edit and copy into your tracker.
+**Show the bug. Get repro steps.** Walk through a UI defect, type or say what should have happened, then review the steps and screenshot. Copy the Markdown or save JSON locally. You decide what to file.
 
-[Try the sample](#try-it-without-a-key) · [Use your own app](#capture-your-own-ui) · [See the real model run](#run-receipt) · [Check the code](web/app.js)
+[Try the no-key sample](#try-it-without-a-key) · [Capture your own UI](#capture-your-own-ui) · [Inspect the browser run](https://github.com/himanshu748/reprocam/actions/runs/52945196153)
 
-![ReproCam's prewritten, simulated Parcelboard example with the sandbox on the left and editable issue preview on the right](docs/sample.png)
+## Run receipt
+
+### DevSwarm #133 · Right title, wrong project
+
+In [DevSwarm’s Plan Inspector](https://github.com/himanshu748/devswarm/issues/133), close ALPHA while it loads, then open BETA and leave it open. BETA loads first. A late ALPHA response replaces the panel body with billing details while the title stays `beta-notifications`.
+
+| Before · BETA notifications | After · ALPHA billing under BETA’s title |
+| --- | --- |
+| [![BETA title and notification settings](web/receipt/devswarm/before.jpg)](web/receipt/devswarm/before.jpg) | [![BETA title and ALPHA invoices](web/receipt/devswarm/after.jpg)](web/receipt/devswarm/after.jpg) |
+
+These chronological Chromium captures use the [actual UI at d65856b](https://github.com/himanshu748/devswarm/blob/d65856b6a77f5ae38e660168a147a87df9050033/ui/app.html) with [synthetic read-only responses and a controlled delay](web/receipt/devswarm/proof.json). No production traffic.
+
+**What changed between runs?** The [first browser run](https://github.com/himanshu748/reprocam/actions/runs/52943835312) selected a before-frame and incorrectly said BETA was closed. In the [second run](https://github.com/himanshu748/reprocam/actions/runs/52945196153), typed prompts supplied the steps, mismatch and exact after-frame, unit 5. This tested guided drafting and revision. The operator already knew the defect.
+
+Both [model drafts](web/receipt/devswarm/drafts.json) preserved the order of actions and selected unit 5 without a reviewer override. Each passed **9/9** [wording and evidence checks](scripts/plan-review.cjs). The follow-up changed severity from **medium to low**. Review the [final browser screen](web/receipt/devswarm/frame-064.jpg) alongside the [exact prompts and receipt](web/receipt/devswarm/receipt.json).
+
+- **Transport** · 33 audiovisual units sent, 32 committed. ModelBest acknowledged both typed messages and both tool results.
+- **Request** · The official ModelBest Realtime endpoint received a request for `MiniCPM-o-5.5`, Omni mode and function calling. The provider returned null for all three fields. The browser sent silent PCM, used no microphone and received no native speech.
+- **Provenance** · 31 December 2026 · [ReproCam e14f210](https://github.com/himanshu748/reprocam/commit/e14f210fc2d0bfac61f0e47ad0341285bea6a74d) · [Original artifact #18321192593](https://github.com/himanshu748/reprocam/actions/runs/52945196153/artifacts/18321192593) while retained. The published JSON omits the session hash.
+
+<details>
+<summary>Separate API replay · Parcelboard</summary>
+
+[Run #52935349052](https://github.com/himanshu748/reprocam/actions/runs/52935349052) at [dbd46e9](https://github.com/himanshu748/reprocam/commit/dbd46e9e18eee218f2552c6d34c776cc85a5303e) used a deliberately defective sandbox, typed events and silent PCM. ModelBest’s hosted MiniCPM-o 5.5 committed **36/36** units and returned **five speech chunks**. Both drafts correctly reported one click moving the count from [0](web/receipt/before.jpg) to [2](web/receipt/after.jpg). Severity changed from [medium](web/receipt/draft-1.json) to [low](web/receipt/draft-2.json), but both drafts selected unit 1. The [after image started at unit 5](scripts/live-replay.mjs). Check screenshots before attaching them.
+
+</details>
 
 ## Try it without a key
 
@@ -39,31 +64,9 @@ Choose **Set up live capture → Captured-screen replay**. Select two authorized
 
 The browser displays provider session details, a shortened local SHA-256 digest of the session ID when available, committed units, message receipts, draft revisions and tool-result receipts. Acknowledgement means the service consumed an event. Check the actual wording and selected frame yourself. A reference image may show the expected state instead of the defect. If connection fails the app returns to setup, clears the key and shows the failure. No automatic retry occurs.
 
-The [DevSwarm #133 replay](demo/devswarm/proof.json) uses two chronological Chromium captures of the [Plan Inspector UI at d65856b](https://github.com/himanshu748/devswarm/blob/d65856b6a77f5ae38e660168a147a87df9050033/ui/app.html). The local test used read-only synthetic responses. It opened ALPHA, closed it and opened BETA. [Before](demo/devswarm/before.jpg) shows BETA after its response arrived. [After](demo/devswarm/after.jpg) shows ALPHA billing details under the unchanged beta-notifications title after the delayed ALPHA response. No production service or microphone was involved in capturing these views.
-
 ### Review a frame after stopping
 
 Choose **Frame for this report** to inspect another captured unit. **Restore model choice** returns to the original selection. Every change resets the screenshot opt-in. Save JSON to keep both the original model unit and any reviewer override. The selected image is attached only when you check **Include this screenshot in JSON**.
-
-### What the DevSwarm replay proves
-
-[The first browser run](https://github.com/himanshu748/reprocam/actions/runs/52943835312) sent 33 units and received 32 commitments, two message acknowledgements and two tool-result acknowledgements. Both drafts selected unit 4, before the change. The final report incorrectly said BETA was closed. ALPHA was the closed plan. The service returned no speech chunks and omitted model/configuration details.
-
-The revised #133 replay supplies the sequence and title/body mismatch to the model and specifies an exact committed after-frame. It tests guided drafting and correction. It cannot establish independent discovery. The workflow keeps every accepted proposal in `drafts.json`, the operator messages and per-revision checks in `receipt.json`, and an untouched post-stop screenshot. No automated reviewer override is made in a hosted run. `transportCompleted` tracks the exchange. `completed` also requires the final draft to pass conservative wording and frame checks. Review all drafts and screenshots, even when the checks pass.
-
-## Run receipt
-
-[Workflow #52935349052](https://github.com/himanshu748/reprocam/actions/runs/52935349052) · [Original tested commit dbd46e9](https://github.com/himanshu748/reprocam/commit/dbd46e9e18eee218f2552c6d34c776cc85a5303e) · 31 December 2026
-
-This separate scripted run used the real hosted **ModelBest MiniCPM-o 5.5** endpoint, screenshots from the deliberately defective local app, silent PCM and typed operator events. It did **not** test a human speaking into a microphone.
-
-| Before · 0 clicks | After · 1 click |
-| --- | --- |
-| ![Delivered count starts at zero](web/receipt/before.jpg) | ![Delivered count reaches two after one click](web/receipt/after.jpg) |
-
-The service committed **36/36 visual and PCM units** and returned five speech chunks. The model correctly described the double increment. A typed correction changed severity from [medium in draft 1](web/receipt/draft-1.json) to [low in draft 2](web/receipt/draft-2.json).
-
-**Why review the frame?** Both drafts selected unit 1. The [replay script](scripts/live-replay.mjs) first sent the after image at unit 5, so the selected image shows the earlier state. Check the evidence before attaching it. The images and JSON files linked here are copies of the workflow artifacts. GitHub retains the full archive for a limited time.
 
 ## Test
 
@@ -83,7 +86,7 @@ node scripts/browser-session.cjs
 node scripts/browser-session.cjs --pair demo/devswarm/before.jpg demo/devswarm/after.jpg demo/devswarm/request.txt
 ```
 
-The pair arguments are two local image paths and a text file containing the request. Use `--reference` only when the second image shows expected behavior. The DevSwarm pair is chronological. Mock frames are marked and never uploaded. The workflow’s optional `live_browser` switch requires verified credit, a fresh manual run on main, and the repository secret. It allows one connection with a 35-second input cap and a 75-second wall limit. Credit availability is a manual check. Only reviewed synthetic inputs belong in this workflow. The artifacts include screen captures after key clearing, sanitized drafts and a receipt. A mono WAV is included only when the browser receives and plays valid native speech chunks. It concatenates those chunks without pauses. Absent audio is reported explicitly. Check `completed`, the stop reason, receipt counts, frame selection and the visible draft before citing a result. Neither browser workflow mode uses a microphone.
+The pair arguments are two local image paths and a text file containing the request. Use `--reference` only when the second image shows expected behavior. The DevSwarm pair is chronological. Mock frames are marked and never uploaded. The workflow’s optional `live_browser` switch requires verified credit, a fresh manual run on main, and the repository secret. It allows one connection with a 35-second input cap and a 75-second wall limit. Credit availability is a manual check. Only reviewed synthetic inputs belong in this workflow. The artifacts include screen captures after key clearing, sanitized drafts and a receipt. A mono WAV is included only when the browser receives and plays valid native speech chunks. It concatenates those chunks without pauses. Absent audio is reported explicitly. `transportCompleted` tracks the exchange. For DevSwarm, `completed` also requires the final draft to pass the checks. Review the wording and frame yourself. Neither browser workflow mode uses a microphone.
 
 [ModelBest API documentation](https://platform.modelbest.ai/console/docs/api/o5_5) · [OpenBMB challenge](https://openbmb.cn/docs/en/community/minicpm-o-5-5-innovation-challenge)
 

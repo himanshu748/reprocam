@@ -110,7 +110,8 @@ async function main(){
  for(const q of questions)clean(q);
  const {decodePcm}=await import('../web/protocol.js');
  const {chromium}=require('playwright');
- const allowed={'/':'text/html','/app.js':'text/javascript','/fixture.js':'text/javascript','/protocol.js':'text/javascript','/style.css':'text/css','/receipt/before.jpg':'image/jpeg','/receipt/after.jpg':'image/jpeg'};
+ const allowed={'/':'text/html','/app.js':'text/javascript','/fixture.js':'text/javascript','/protocol.js':'text/javascript','/style.css':'text/css','/receipt/before.jpg':'image/jpeg','/receipt/after.jpg':'image/jpeg',
+  '/receipt/devswarm/before.jpg':'image/jpeg','/receipt/devswarm/after.jpg':'image/jpeg'};
  const server=http.createServer((req,res)=>{
   if(!Object.hasOwn(allowed,req.url)){res.writeHead(404);res.end();return}
   res.writeHead(200,{'Content-Type':allowed[req.url],'Cache-Control':'no-store',
