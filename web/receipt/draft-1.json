@@ -1,0 +1,11 @@
+{
+  "title": "Delivery count increases by two instead of one",
+  "observed": "After clicking Mark delivered once, the delivered count increased from zero to two and clicks registered as one.",
+  "expected": "The delivered count should increase by exactly one, reaching one.",
+  "steps": [
+    "Click Mark delivered once"
+  ],
+  "severity": "medium",
+  "evidence_unit": 1,
+  "revision": 1
+}

@@ -1,29 +1,51 @@
 # ReproCam
 
-**Show the bug. Say what went wrong. Ship the report.**
+**Show the bug. Get repro steps.** You clicked **Mark delivered** once and the count jumped from 0 to 2. Now someone asks for exact steps, expected behavior and a screenshot. ReproCam turns a screen or camera walkthrough into a local issue draft you can check, edit and copy into your tracker.
 
-ReproCam is a developer-first visual QA studio for ordinary user-interface defects in apps you own or are authorized to test. It captures a user-selected screen or camera and microphone, streams one audiovisual unit per second to the official MiniCPM-o 5.5 Realtime API, and lets the model propose an editable local issue draft with a relevant screenshot.
+[Try the sample](#try-it-without-a-key) · [Use your own app](#capture-your-own-ui) · [See the real model run](#run-receipt) · [Check the code](web/app.js)
 
-- Model: `MiniCPM-o-5.5`, ModelBest official API, native FC duplex mode.
-- App: streams microphone and one 640 × 360 JPEG per second, plays native model speech, validates `draft_issue` tool calls, tracks revisions, and exports local Markdown/JSON evidence.
-- Tools never publish, browse third-party sites, run commands, probe systems, or create GitHub issues. Human review is required. Do not capture credentials or private data.
-- Session limited to 45 seconds; explicit consent before sending. API keys are entered in memory only, directly to ModelBest, never stored or logged. This is a BYOK local studio, not a public credential relay.
-- Desktop browsers with screen capture: use a selected tab/window. Mobile devices: camera mode if screen capture is unavailable. Actual device coverage varies.
-- The built-in Parcelboard is intentionally defective: one click increments the delivery total twice. The local sample mode is prewritten and labeled simulated, never counted as model proof.
+![ReproCam's prewritten, simulated Parcelboard example with the sandbox on the left and editable issue preview on the right](docs/sample.png)
 
-## Verified model replay (2026-12-31)
+## Try it without a key
 
-[GitHub Actions run #1](https://github.com/himanshu748/reprocam/actions/runs/52935349052) successfully connected to the official hosted MiniCPM-o 5.5 FC Omni endpoint. On the intentional Parcelboard QA fixture, 36/36 inputs were committed, two local draft revisions were accepted, and five native speech chunks were returned. The model identified that one click increased the delivery count from 0 to 2, then updated severity from medium to low following a scripted typed correction. The run used silent PCM with real local UI screenshots plus typed operator events; it was not a live human microphone demonstration. No external issue was posted.
-
-The original tested commit was [dbd46e9](https://github.com/himanshu748/reprocam/commit/dbd46e9e18eee218f2552c6d34c776cc85a5303e). The evidence archive is available in the run's artifacts while retained by GitHub.
-
-## Run
+From the repository root, with npm and Python 3 available, run
 
 ```sh
 npm run serve
 ```
 
-Open http://localhost:8765, choose an input, enter your own ModelBest key, confirm free credit and start. Do not send private content. Stop when done. Copy the draft or download a local report; review everything before publishing.
+Open [localhost:8765](http://localhost:8765) and choose **Try the sample**. No package install, API key, microphone or screen sharing is needed.
+
+1. Switch between **Before** and **After**. The intentionally broken Parcelboard sandbox records one click and two deliveries.
+2. Choose **Edit**, change the title or severity and select **Preview**. The sample is prewritten. No model runs.
+3. **Copy Markdown**, **Save .md** or **Save JSON**. All three keep the simulation label. JSON includes structured fields and the Markdown report. To attach an image, expand **Review screenshot** and opt in. Markdown stays text only.
+
+The draft lives in the tab. Save a copy before reloading or replacing it. ReproCam never opens an issue or posts to a tracker.
+
+## Capture your own UI
+
+Use only apps you own or have permission to test. Hide credentials, chats and private data before sharing.
+
+1. Choose **Set up live capture**. Pick a screen or tab on desktop, a camera on supported devices, or the local sandbox. Device and browser support varies.
+2. Enter your own ModelBest key, check your free credit, then choose **Start live capture**. Confirm the source and microphone sharing. Allow the requested browser permissions.
+3. Once connected, reproduce the problem and describe what should happen. For example, “I clicked once. The total should be one, but it jumped to two.” If the model proposes a draft, you can ask for a correction.
+4. Choose **Stop session** and review the draft and selected frame. Editing also stops capture. Check the export before sharing it yourself.
+
+Live sessions use the official ModelBest MiniCPM-o 5.5 Realtime API in FC duplex mode. The browser sends a 640 × 360 JPEG and one second of microphone audio per unit for up to 45 seconds. Your key stays in memory and goes directly to ModelBest. No credential relay, account system or local key storage is involved. The model can return speech and propose revisions via the local `draft_issue` tool. Omitting a screenshot from JSON affects the local export only. Live frames have already gone to ModelBest.
+
+## Run receipt
+
+[Workflow #52935349052](https://github.com/himanshu748/reprocam/actions/runs/52935349052) · [Original tested commit dbd46e9](https://github.com/himanshu748/reprocam/commit/dbd46e9e18eee218f2552c6d34c776cc85a5303e) · 31 December 2026
+
+This separate scripted run used the real hosted **ModelBest MiniCPM-o 5.5** endpoint, screenshots from the deliberately defective local app, silent PCM and typed operator events. It did **not** test a human speaking into a microphone.
+
+| Before · 0 clicks | After · 1 click |
+| --- | --- |
+| ![Delivered count starts at zero](web/receipt/before.jpg) | ![Delivered count reaches two after one click](web/receipt/after.jpg) |
+
+The service committed **36/36 visual and PCM units** and returned five speech chunks. The model correctly described the double increment. A typed correction changed severity from [medium in draft 1](web/receipt/draft-1.json) to [low in draft 2](web/receipt/draft-2.json).
+
+**Why review the frame?** Both drafts selected unit 1. The [replay script](scripts/live-replay.mjs) first sent the after image at unit 5, so the selected image shows the earlier state. Check the evidence before attaching it. The images and JSON files linked here are copies of the workflow artifacts. GitHub retains the full archive for a limited time.
 
 ## Test
 
@@ -34,8 +56,8 @@ npx playwright install chromium
 npm run browser-test
 ```
 
-The automated browser test captures two screenshots of the local sandbox before/after one click. The manually triggered **Verify ReproCam** GitHub workflow defaults to offline tests only. With the repository secret `MODELBEST_API_KEY` configured and free credit verified, explicitly select `real_model` to run one bounded 36-unit synthetic visual replay with silent PCM and typed operator events, with no retry or paid resources. The artifact contains actual model results if available, native returned speech if any, and local fixture screenshots; failures are recorded honestly. This is not a live human conversation. Never expose keys or claim a model call occurred from sample mode.
+The browser suite runs on loopback, blocks external requests, checks sample exports and cancelled consent, and produces screenshots and fresh sandbox frames. It does not use the model. The manually triggered **Verify ReproCam** workflow defaults to offline tests. Its optional `real_model` input requires verified free credit and a configured `MODELBEST_API_KEY` repository secret for one bounded 36-unit scripted replay without retries.
 
-[Official API documentation](https://platform.modelbest.ai/console/docs/api/o5_5) · [OpenBMB challenge](https://openbmb.cn/docs/en/community/minicpm-o-5-5-innovation-challenge)
+[ModelBest API documentation](https://platform.modelbest.ai/console/docs/api/o5_5) · [OpenBMB challenge](https://openbmb.cn/docs/en/community/minicpm-o-5-5-innovation-challenge)
 
-AI-assisted implementation and testing. No affiliation with ModelBest or OpenBMB is claimed.
+AI-assisted implementation and testing. Independent project with no affiliation to ModelBest or OpenBMB.
