@@ -14,3 +14,29 @@ test('new tool call updates prior revision',()=>{const l=new DraftLedger();l.app
 test('unsupported/malformed tools never create reports',()=>{const l=new DraftLedger();const r=l.apply({tool_call_id:'bad',call:{name:'send_github_issue',arguments:{}}},0);assert.equal(JSON.parse(r.content).status,'error');assert.equal(l.current,null);assert.throws(()=>validateDraft({...draft,steps:[]},0));assert.throws(()=>validateDraft({...draft,evidence_unit:3},2));assert.throws(()=>validateDraft({...draft,title:'x'.repeat(170)},0));assert.equal(validateDraft(draft,0).title,draft.title)});
 test('markdown escapes mentions and HTML and marks sample',()=>{const x=markdown({...draft,title:'@alice <img>'});assert.ok(!x.includes('@alice'));assert.ok(!x.includes('<img>'));assert.match(x,/MiniCPM-o 5.5/);assert.match(markdown(draft,{sample:true}),/SIMULATED SAMPLE/)});
 test('fixture genuinely has an intentional counter defect',()=>{const f=new ParcelFixture();f.markDelivered();assert.equal(f.clicks,1);assert.equal(f.count,2);f.reset();assert.equal(f.count,0)});
+
+test('server parse errors and repeated notifications never generate client results',()=>{
+ const ledger=new DraftLedger();
+ const ev=call('server-error',draft);
+ assert.equal(ledger.apply({...ev,error:'parse failed'},0),null);
+ assert.equal(ledger.apply(ev,0),null);
+ assert.equal(ledger.current,null);
+});
+test('invalid JSON receives one generic error without echoing argument text',()=>{
+ const ledger=new DraftLedger(),bad=call('bad-json','invalid example');
+ const result=ledger.apply(bad,0);
+ assert.deepEqual(JSON.parse(result.content),{status:'error',message:'Invalid argument JSON'});
+ assert.equal(ledger.apply(bad,0),null);
+ assert.equal(ledger.current,null);
+});
+test('a correction needs a real captured unit and a fresh call ID',()=>{
+ const ledger=new DraftLedger();
+ ledger.apply(call('A',JSON.stringify(draft)),0);
+ const correction={...draft,severity:'low',evidence_unit:2};
+ assert.equal(JSON.parse(ledger.apply(call('B',correction),1).content).status,'error');
+ assert.equal(ledger.apply(call('B',correction),2),null);
+ assert.equal(ledger.current.severity,'medium');
+ assert.equal(JSON.parse(ledger.apply(call('C',correction),2).content).revision,2);
+ assert.equal(ledger.current.severity,'low');
+ for(const bound of [undefined,NaN,-1,CAP_SECONDS])assert.throws(()=>validateDraft(draft,bound));
+});

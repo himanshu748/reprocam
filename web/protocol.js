@@ -39,23 +39,25 @@ export function validateDraft(args,latestUnit) {
  if(!args||typeof args!=='object'||Array.isArray(args))throw Error('Invalid report');
  if(!Array.isArray(args.steps)||args.steps.length<1||args.steps.length>8)throw Error('Invalid steps');
  if(!['low','medium','high','unknown'].includes(args.severity))throw Error('Invalid severity');
- if(!Number.isInteger(args.evidence_unit)||args.evidence_unit<0||args.evidence_unit>latestUnit)throw Error('Unknown evidence unit');
+ if(!Number.isInteger(latestUnit)||latestUnit<0||latestUnit>=CAP_SECONDS||!Number.isInteger(args.evidence_unit)||args.evidence_unit<0||args.evidence_unit>latestUnit)throw Error('Unknown evidence unit');
  return {title:clean(args.title,160),observed:clean(args.observed,1000),expected:clean(args.expected,1000),steps:args.steps.map(s=>clean(s,230)),severity:args.severity,evidence_unit:args.evidence_unit};
 }
 export class DraftLedger {
  constructor(){this.current=null;this.revisions=[];this.handled=new Map()}
  apply(ev,latestUnit) {
   const id=typeof ev.tool_call_id==='string'?ev.tool_call_id:'';
-  if(!id||id.length>150)return null;
+  if(!id.trim()||id.length>150)return null;
   if(this.handled.has(id))return null;
+  // ModelBest already returns a server-side tool result on parse failure.
+  if(ev.error){this.handled.set(id,null);return null}
   let response;
   try{
-   if(ev.error||ev.call?.name!=='draft_issue')throw Error('Unsupported tool');
+   if(ev.call?.name!=='draft_issue')throw Error('Unsupported tool');
    const proposal=validateDraft(ev.call.arguments,latestUnit);
    this.current={...proposal,revision:this.revisions.length+1};
    this.revisions.push(this.current);
    response={status:'draft_saved_locally',revision:this.current.revision,needs_human_review:true};
-  }catch(e){response={status:'error',message:String(e.message).slice(0,200)}}
+  }catch(e){response={status:'error',message:e instanceof SyntaxError?'Invalid argument JSON':String(e.message).slice(0,200)}}
   this.handled.set(id,response);
   return {type:'input.tool_result',tool_call_id:id,content:JSON.stringify(response)};
  }

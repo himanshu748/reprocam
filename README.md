@@ -11,6 +11,12 @@ ReproCam is a developer-first visual QA studio for ordinary user-interface defec
 - Desktop browsers with screen capture: use a selected tab/window. Mobile devices: camera mode if screen capture is unavailable. Actual device coverage varies.
 - The built-in Parcelboard is intentionally defective: one click increments the delivery total twice. The local sample mode is prewritten and labeled simulated, never counted as model proof.
 
+## Verified model replay (2026-12-31)
+
+[GitHub Actions run #1](https://github.com/himanshu748/reprocam/actions/runs/52935349052) successfully connected to the official hosted MiniCPM-o 5.5 FC Omni endpoint. On the intentional Parcelboard QA fixture, 36/36 inputs were committed, two local draft revisions were accepted, and five native speech chunks were returned. The model identified that one click increased the delivery count from 0 to 2, then updated severity from medium to low following a scripted typed correction. The run used silent PCM with real local UI screenshots plus typed operator events; it was not a live human microphone demonstration. No external issue was posted.
+
+The original tested commit was [dbd46e9](https://github.com/himanshu748/reprocam/commit/dbd46e9e18eee218f2552c6d34c776cc85a5303e). The evidence archive is available in the run's artifacts while retained by GitHub.
+
 ## Run
 
 ```sh
