@@ -1,0 +1,831 @@
+{
+  "reference": false,
+  "transportCompleted": true,
+  "requestedUnit": 5,
+  "assessments": [
+    {
+      "revision": 1,
+      "modelSelectedUnit": 5,
+      "frame": "after",
+      "requestedUnit": 5,
+      "checks": {
+        "openCloseAlphaThenOpenBeta": true,
+        "noBetaClosure": true,
+        "delayedAlpha": true,
+        "betaTitle": true,
+        "alphaBillingBody": true,
+        "betaExpected": true,
+        "afterFrame": true,
+        "exactUnit": true,
+        "committed": true
+      },
+      "passed": true,
+      "requiresHumanReview": true
+    },
+    {
+      "revision": 2,
+      "modelSelectedUnit": 5,
+      "frame": "after",
+      "requestedUnit": 5,
+      "checks": {
+        "openCloseAlphaThenOpenBeta": true,
+        "noBetaClosure": true,
+        "delayedAlpha": true,
+        "betaTitle": true,
+        "alphaBillingBody": true,
+        "betaExpected": true,
+        "afterFrame": true,
+        "exactUnit": true,
+        "committed": true
+      },
+      "passed": true,
+      "requiresHumanReview": true
+    }
+  ],
+  "operatorMessages": [
+    "DevSwarm #133, controlled Plan Inspector replay. Draft these steps in order: Open ALPHA Billing. Close ALPHA while loading. Open BETA Notifications and keep BETA open. BETA loads first. Wait for the delayed ALPHA response. The title stays beta-notifications but the body changes to ALPHA Billing. Expect BETA Notifications to remain visible. Use these facts only. Call draft_issue at medium severity. Use evidence_unit=5 exactly. This committed after-frame shows the mismatch.",
+    "Correction: set severity low. Replace the full draft via draft_issue. Steps in order: Open ALPHA, close ALPHA while it loads, open BETA and keep it open, wait for the delayed ALPHA response. Only ALPHA was closed. The title stays beta-notifications while the body shows ALPHA Billing. Expect BETA Notifications to stay visible. Use evidence_unit=5 exactly. This committed after-frame shows the mismatch."
+  ],
+  "reviewerSelectedUnit": null,
+  "providerConfigReported": true,
+  "nativeSpeech": "none returned",
+  "requiresHumanReview": true,
+  "acknowledgedDrafts": [
+    1,
+    2
+  ],
+  "kind": "ModelBest browser session attempt",
+  "method": "Controlled captured-screen replay",
+  "microphone": false,
+  "completed": true,
+  "corrected": true,
+  "requestedModel": "MiniCPM-o-5.5",
+  "requestedMode": "omni",
+  "requestedFC": true,
+  "source": "pair",
+  "typed": true,
+  "startedAt": "2026-12-31T10:08:20.579Z",
+  "createdAt": "2026-12-31T10:08:21.307Z",
+  "endedAt": "2026-12-31T10:08:53.574Z",
+  "reportedModel": null,
+  "mode": null,
+  "fc": null,
+  "sent": 33,
+  "committed": 32,
+  "messages": 2,
+  "acknowledged": 2,
+  "results": 2,
+  "resultsAck": 2,
+  "revisions": 2,
+  "evidence": 5,
+  "events": [
+    {
+      "at": "2026-12-31T10:08:21.307Z",
+      "type": "session.created"
+    },
+    {
+      "at": "2026-12-31T10:08:21.315Z",
+      "type": "input.append",
+      "unit": 0,
+      "frame": "before"
+    },
+    {
+      "at": "2026-12-31T10:08:21.518Z",
+      "type": "committed",
+      "unit": 0
+    },
+    {
+      "at": "2026-12-31T10:08:22.323Z",
+      "type": "input.append",
+      "unit": 1,
+      "frame": "before"
+    },
+    {
+      "at": "2026-12-31T10:08:22.519Z",
+      "type": "committed",
+      "unit": 1
+    },
+    {
+      "at": "2026-12-31T10:08:23.328Z",
+      "type": "input.append",
+      "unit": 2,
+      "frame": "before"
+    },
+    {
+      "at": "2026-12-31T10:08:23.523Z",
+      "type": "committed",
+      "unit": 2
+    },
+    {
+      "at": "2026-12-31T10:08:24.333Z",
+      "type": "input.append",
+      "unit": 3,
+      "frame": "before"
+    },
+    {
+      "at": "2026-12-31T10:08:24.528Z",
+      "type": "committed",
+      "unit": 3
+    },
+    {
+      "at": "2026-12-31T10:08:25.337Z",
+      "type": "input.append",
+      "unit": 4,
+      "frame": "before"
+    },
+    {
+      "at": "2026-12-31T10:08:25.529Z",
+      "type": "committed",
+      "unit": 4
+    },
+    {
+      "at": "2026-12-31T10:08:26.342Z",
+      "type": "input.append",
+      "unit": 5,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:26.534Z",
+      "type": "committed",
+      "unit": 5
+    },
+    {
+      "at": "2026-12-31T10:08:26.793Z",
+      "type": "operator_sent",
+      "number": 1
+    },
+    {
+      "at": "2026-12-31T10:08:27.347Z",
+      "type": "input.append",
+      "unit": 6,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:27.504Z",
+      "type": "operator_received",
+      "unit": 6,
+      "total": 1
+    },
+    {
+      "at": "2026-12-31T10:08:27.681Z",
+      "type": "committed",
+      "unit": 6
+    },
+    {
+      "at": "2026-12-31T10:08:28.352Z",
+      "type": "input.append",
+      "unit": 7,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:28.677Z",
+      "type": "committed",
+      "unit": 7
+    },
+    {
+      "at": "2026-12-31T10:08:29.356Z",
+      "type": "input.append",
+      "unit": 8,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:29.679Z",
+      "type": "committed",
+      "unit": 8
+    },
+    {
+      "at": "2026-12-31T10:08:30.361Z",
+      "type": "input.append",
+      "unit": 9,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:30.686Z",
+      "type": "committed",
+      "unit": 9
+    },
+    {
+      "at": "2026-12-31T10:08:31.366Z",
+      "type": "input.append",
+      "unit": 10,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:31.637Z",
+      "type": "draft_issue",
+      "revision": 1,
+      "severity": "medium",
+      "evidence": 5,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:31.648Z",
+      "type": "committed",
+      "unit": 10
+    },
+    {
+      "at": "2026-12-31T10:08:32.371Z",
+      "type": "input.append",
+      "unit": 11,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:32.522Z",
+      "type": "tool_result_received",
+      "unit": 11,
+      "revision": 1
+    },
+    {
+      "at": "2026-12-31T10:08:32.566Z",
+      "type": "committed",
+      "unit": 11
+    },
+    {
+      "at": "2026-12-31T10:08:33.375Z",
+      "type": "input.append",
+      "unit": 12,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:33.567Z",
+      "type": "committed",
+      "unit": 12
+    },
+    {
+      "at": "2026-12-31T10:08:34.380Z",
+      "type": "input.append",
+      "unit": 13,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:34.572Z",
+      "type": "committed",
+      "unit": 13
+    },
+    {
+      "at": "2026-12-31T10:08:35.384Z",
+      "type": "input.append",
+      "unit": 14,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:35.576Z",
+      "type": "committed",
+      "unit": 14
+    },
+    {
+      "at": "2026-12-31T10:08:36.392Z",
+      "type": "input.append",
+      "unit": 15,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:36.575Z",
+      "type": "operator_sent",
+      "number": 2
+    },
+    {
+      "at": "2026-12-31T10:08:36.590Z",
+      "type": "committed",
+      "unit": 15
+    },
+    {
+      "at": "2026-12-31T10:08:37.397Z",
+      "type": "input.append",
+      "unit": 16,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:37.553Z",
+      "type": "operator_received",
+      "unit": 16,
+      "total": 2
+    },
+    {
+      "at": "2026-12-31T10:08:37.731Z",
+      "type": "committed",
+      "unit": 16
+    },
+    {
+      "at": "2026-12-31T10:08:38.404Z",
+      "type": "input.append",
+      "unit": 17,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:38.729Z",
+      "type": "committed",
+      "unit": 17
+    },
+    {
+      "at": "2026-12-31T10:08:39.408Z",
+      "type": "input.append",
+      "unit": 18,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:39.733Z",
+      "type": "committed",
+      "unit": 18
+    },
+    {
+      "at": "2026-12-31T10:08:40.413Z",
+      "type": "input.append",
+      "unit": 19,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:40.737Z",
+      "type": "committed",
+      "unit": 19
+    },
+    {
+      "at": "2026-12-31T10:08:41.418Z",
+      "type": "input.append",
+      "unit": 20,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:41.703Z",
+      "type": "draft_issue",
+      "revision": 2,
+      "severity": "low",
+      "evidence": 5,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:41.705Z",
+      "type": "committed",
+      "unit": 20
+    },
+    {
+      "at": "2026-12-31T10:08:42.423Z",
+      "type": "input.append",
+      "unit": 21,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:42.577Z",
+      "type": "tool_result_received",
+      "unit": 21,
+      "revision": 2
+    },
+    {
+      "at": "2026-12-31T10:08:42.621Z",
+      "type": "committed",
+      "unit": 21
+    },
+    {
+      "at": "2026-12-31T10:08:43.428Z",
+      "type": "input.append",
+      "unit": 22,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:43.622Z",
+      "type": "committed",
+      "unit": 22
+    },
+    {
+      "at": "2026-12-31T10:08:44.441Z",
+      "type": "input.append",
+      "unit": 23,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:44.636Z",
+      "type": "committed",
+      "unit": 23
+    },
+    {
+      "at": "2026-12-31T10:08:45.450Z",
+      "type": "input.append",
+      "unit": 24,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:45.645Z",
+      "type": "committed",
+      "unit": 24
+    },
+    {
+      "at": "2026-12-31T10:08:46.454Z",
+      "type": "input.append",
+      "unit": 25,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:46.645Z",
+      "type": "committed",
+      "unit": 25
+    },
+    {
+      "at": "2026-12-31T10:08:47.460Z",
+      "type": "input.append",
+      "unit": 26,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:47.654Z",
+      "type": "committed",
+      "unit": 26
+    },
+    {
+      "at": "2026-12-31T10:08:48.464Z",
+      "type": "input.append",
+      "unit": 27,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:48.659Z",
+      "type": "committed",
+      "unit": 27
+    },
+    {
+      "at": "2026-12-31T10:08:49.468Z",
+      "type": "input.append",
+      "unit": 28,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:49.663Z",
+      "type": "committed",
+      "unit": 28
+    },
+    {
+      "at": "2026-12-31T10:08:50.472Z",
+      "type": "input.append",
+      "unit": 29,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:50.666Z",
+      "type": "committed",
+      "unit": 29
+    },
+    {
+      "at": "2026-12-31T10:08:51.476Z",
+      "type": "input.append",
+      "unit": 30,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:51.669Z",
+      "type": "committed",
+      "unit": 30
+    },
+    {
+      "at": "2026-12-31T10:08:52.481Z",
+      "type": "input.append",
+      "unit": 31,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:52.675Z",
+      "type": "committed",
+      "unit": 31
+    },
+    {
+      "at": "2026-12-31T10:08:53.486Z",
+      "type": "input.append",
+      "unit": 32,
+      "frame": "after"
+    },
+    {
+      "at": "2026-12-31T10:08:53.574Z",
+      "type": "stopped"
+    }
+  ],
+  "generateAudio": true,
+  "severity": "low",
+  "evidenceState": "after",
+  "stopReason": "Stopped · review locally",
+  "audioChunks": 0,
+  "frames": [
+    {
+      "stage": "session",
+      "file": "frame-000.jpg",
+      "at": "2026-12-31T10:08:21.385Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-001.jpg",
+      "at": "2026-12-31T10:08:21.937Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-002.jpg",
+      "at": "2026-12-31T10:08:22.486Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-003.jpg",
+      "at": "2026-12-31T10:08:23.036Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-004.jpg",
+      "at": "2026-12-31T10:08:23.587Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-005.jpg",
+      "at": "2026-12-31T10:08:24.136Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-006.jpg",
+      "at": "2026-12-31T10:08:24.685Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-007.jpg",
+      "at": "2026-12-31T10:08:25.234Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-008.jpg",
+      "at": "2026-12-31T10:08:25.435Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-009.jpg",
+      "at": "2026-12-31T10:08:25.864Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-010.jpg",
+      "at": "2026-12-31T10:08:26.401Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-011.jpg",
+      "at": "2026-12-31T10:08:26.706Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-012.jpg",
+      "at": "2026-12-31T10:08:26.753Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-013.jpg",
+      "at": "2026-12-31T10:08:26.970Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-014.jpg",
+      "at": "2026-12-31T10:08:27.522Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-015.jpg",
+      "at": "2026-12-31T10:08:28.072Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-016.jpg",
+      "at": "2026-12-31T10:08:28.620Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-017.jpg",
+      "at": "2026-12-31T10:08:29.289Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-018.jpg",
+      "at": "2026-12-31T10:08:29.954Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-019.jpg",
+      "at": "2026-12-31T10:08:30.503Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-020.jpg",
+      "at": "2026-12-31T10:08:31.071Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-021.jpg",
+      "at": "2026-12-31T10:08:31.647Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-022.jpg",
+      "at": "2026-12-31T10:08:32.193Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-023.jpg",
+      "at": "2026-12-31T10:08:32.738Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-024.jpg",
+      "at": "2026-12-31T10:08:33.288Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-025.jpg",
+      "at": "2026-12-31T10:08:33.838Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-026.jpg",
+      "at": "2026-12-31T10:08:34.392Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-027.jpg",
+      "at": "2026-12-31T10:08:34.938Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-028.jpg",
+      "at": "2026-12-31T10:08:35.489Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-029.jpg",
+      "at": "2026-12-31T10:08:36.038Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-030.jpg",
+      "at": "2026-12-31T10:08:36.488Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-031.jpg",
+      "at": "2026-12-31T10:08:36.539Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-032.jpg",
+      "at": "2026-12-31T10:08:36.759Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-033.jpg",
+      "at": "2026-12-31T10:08:37.307Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-034.jpg",
+      "at": "2026-12-31T10:08:37.855Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-035.jpg",
+      "at": "2026-12-31T10:08:38.409Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-036.jpg",
+      "at": "2026-12-31T10:08:38.954Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-037.jpg",
+      "at": "2026-12-31T10:08:39.504Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-038.jpg",
+      "at": "2026-12-31T10:08:40.053Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-039.jpg",
+      "at": "2026-12-31T10:08:40.605Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-040.jpg",
+      "at": "2026-12-31T10:08:41.153Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-041.jpg",
+      "at": "2026-12-31T10:08:41.713Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-042.jpg",
+      "at": "2026-12-31T10:08:42.273Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-043.jpg",
+      "at": "2026-12-31T10:08:42.822Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-044.jpg",
+      "at": "2026-12-31T10:08:43.372Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-045.jpg",
+      "at": "2026-12-31T10:08:43.923Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-046.jpg",
+      "at": "2026-12-31T10:08:44.524Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-047.jpg",
+      "at": "2026-12-31T10:08:45.070Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-048.jpg",
+      "at": "2026-12-31T10:08:45.637Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-049.jpg",
+      "at": "2026-12-31T10:08:46.188Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-050.jpg",
+      "at": "2026-12-31T10:08:46.738Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-051.jpg",
+      "at": "2026-12-31T10:08:47.287Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-052.jpg",
+      "at": "2026-12-31T10:08:47.840Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-053.jpg",
+      "at": "2026-12-31T10:08:48.400Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-054.jpg",
+      "at": "2026-12-31T10:08:48.954Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-055.jpg",
+      "at": "2026-12-31T10:08:49.506Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-056.jpg",
+      "at": "2026-12-31T10:08:50.059Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-057.jpg",
+      "at": "2026-12-31T10:08:50.602Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-058.jpg",
+      "at": "2026-12-31T10:08:51.157Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-059.jpg",
+      "at": "2026-12-31T10:08:51.704Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-060.jpg",
+      "at": "2026-12-31T10:08:52.254Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-061.jpg",
+      "at": "2026-12-31T10:08:52.806Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-062.jpg",
+      "at": "2026-12-31T10:08:53.355Z"
+    },
+    {
+      "stage": "session",
+      "file": "frame-063.jpg",
+      "at": "2026-12-31T10:08:53.540Z"
+    },
+    {
+      "stage": "post-stop",
+      "file": "frame-064.jpg",
+      "at": "2026-12-31T10:08:53.637Z"
+    }
+  ]
+}
