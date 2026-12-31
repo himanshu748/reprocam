@@ -246,3 +246,18 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(
 #studio.active #loadSample{display:none}
 #studio.active #message{min-height:82px}
 #studio.active #messages{max-height:146px}
+
+#studio.reviewing{padding:22px 0}
+.reviewing #livePanel>:is(.row,.viewport,#pairControls,#fixtureControls){display:none}
+.reviewing #livePanel{margin-top:0}
+.reviewing #evidenceBox{margin:0;padding:0;border:0}
+.reviewing #evidenceBox summary{font-size:21px;padding:0;letter-spacing:-.035em}
+.reviewing #timeline{max-height:100px}
+.reviewing #evidenceImage{margin:14px 0 8px}
+#choiceLabel{font:13px/1.5 var(--mono);color:#285843}
+#useModel{font-size:13px;min-height:36px;padding:6px 10px}
+#frameControls .row{gap:8px}
+#evidenceNote{display:block;margin-top:6px}
+#studio.reviewing #loadSample{display:none}
+
+#studio:is(.active,.reviewing){min-height:100svh}

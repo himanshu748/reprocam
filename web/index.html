@@ -78,7 +78,7 @@
             <p class="hint" id="keyHint">Your key stays in memory and goes directly to ModelBest. After confirmation, ModelBest receives one frame per second. <span id="modeHint"></span></p>
             <button id="start" class="primary" aria-describedby="keyHint status">Start live capture</button>
           </section>
-          <section class="panel">
+          <section class="panel" id="livePanel">
             <div class="row"><h3 id="sourceTag">SANDBOX / 640 × 360</h3><span class="rec"><i id="recDot"></i><span id="recText">Idle</span></span></div>
             <div class="viewport">
               <p id="placeholder" hidden></p><video id="preview" autoplay muted playsinline hidden></video>
@@ -132,10 +132,16 @@
               <label for="level">Severity</label><select id="level"><option>unknown</option><option>low</option><option>medium</option><option>high</option></select>
             </div>
             <details id="evidenceBox" hidden>
-              <summary>Review screenshot</summary><img id="evidenceImage" alt="Selected evidence from this report"><small id="evidenceNote"></small>
+              <summary>Review screenshot</summary>
+              <div id="frameControls" hidden>
+                <label for="evidenceChoice">Frame for this report</label>
+                <select id="evidenceChoice"></select>
+                <div class="row"><span id="choiceLabel" role="status"></span><button id="useModel">Restore model choice</button></div>
+              </div>
+              <img id="evidenceImage" alt="Selected evidence from this report"><small id="evidenceNote"></small>
               <label class="include"><input type="checkbox" id="includeEvidence"> Include this screenshot in JSON</label>
             </details>
-            <label for="project">Project name for JSON</label><input id="project" maxlength="80" value="Parcelboard demo">
+            <label id="projectLabel" for="project">Project name for JSON</label><input id="project" maxlength="80" value="Parcelboard demo">
             <div class="actions"><button id="copy" class="primary">Copy Markdown</button><button id="saveMarkdown">Save .md</button><button id="download">Save JSON</button></div>
             <p class="hint" id="exportHint">Text only. Nothing is posted.</p><p id="exportStatus" role="status"></p>
           </div>

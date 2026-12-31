@@ -7,7 +7,40 @@ function setText(id,s){$(id).textContent=s}
 function setStatus(s){setText('status',s)}
 function log(s){logs.push(s);logs=logs.slice(-12);$('timeline').replaceChildren(...logs.map(t=>{const el=document.createElement('span');el.textContent=t;return el}));$('timeline').scrollTop=$('timeline').scrollHeight}
 const images={before:null,after:null};
-let selected='before',proof=null;
+let selected='before',proof=null,reviewerUnit=null;
+// Only validated proposals. The browser proof runner reads this after stop.
+export function modelDrafts(){return structuredClone(ledger.revisions)}
+function positionEvidence(review){
+ $('studio').classList.toggle('reviewing',review);
+ if(review)$('livePanel').prepend($('evidenceBox'));
+ else $('projectLabel').before($('evidenceBox'));
+}
+function displayEvidence(){
+ const model=ledger.current.evidence_unit,unit=reviewerUnit??model;
+ $('evidenceImage').src='data:image/jpeg;base64,'+frames.get(unit);
+ $('evidenceChoice').value=String(unit);
+ $('useModel').disabled=reviewerUnit===null;
+ setText('choiceLabel',(reviewerUnit===null?'Model':'Reviewer')+' selected unit '+unit);
+ setText('evidenceNote','Model proposed unit '+model+'. Review for private data before including the screenshot.');
+ $('includeEvidence').checked=false;updateExportHint();
+}
+function reviewFrames(s){
+ positionEvidence(true);
+ $('evidenceBox').open=true;
+ $('frameControls').hidden=false;
+ $('evidenceChoice').replaceChildren(...Array.from(s.labels,([unit,label])=>
+  new Option('Unit '+unit+' · '+label+(unit===ledger.current.evidence_unit?' · Model choice':''),String(unit))));
+ displayEvidence();
+ setText('origin','Session ended. Review the text and screenshot before sharing.');
+ if(!s.complete&&!s.partial)setText('transcript','No spoken text returned. Drafts arrived through tool calls.');
+}
+$('evidenceChoice').addEventListener('change',()=>{
+ const unit=Number($('evidenceChoice').value);
+ if(state||!frames.has(unit)||!ledger.current)return;
+ reviewerUnit=unit===ledger.current.evidence_unit?null:unit;
+ displayEvidence();
+});
+$('useModel').addEventListener('click',()=>{reviewerUnit=null;displayEvidence()});
 const isPair=()=>$('source').value==='pair';
 async function chooseImage(side){
  const input=$(side+'File'),file=input.files[0];
@@ -51,8 +84,9 @@ function renderProof(){
  if(!p){delete $('proof').dataset.stats;return}
  $('proof').dataset.stats=JSON.stringify(p);
  setText('connection',(p.endedAt?(p.createdAt?'Ended':'Not connected'):p.createdAt?'Connected to ModelBest':'Connecting to ModelBest')+(p.sessionHash?' · Session hash '+p.sessionHash:''));
- setText('modelProof','Requested '+MODEL+' · Reported '+(p.reportedModel||'not reported'));
- setText('configProof','Requested omni + FC · Reported '+(p.mode??'mode unknown')+' · FC '+(p.fc===null?'unknown':p.fc?'on':'off'));
+ setText('modelProof','Requested '+MODEL+' · omni · FC duplex');
+ const config=[p.reportedModel,p.mode,p.fc===null?null:p.fc?'FC on':'FC off',typeof p.generateAudio==='boolean'?(p.generateAudio?'Audio on':'Audio off'):null].filter(Boolean);
+ setText('configProof',config.length?'Provider reported '+config.join(' · '):'Provider did not report model or configuration.');
  setText('receipts',p.committed+'/'+p.sent+' committed · '+p.acknowledged+'/'+p.messages+' messages received · '+'Draft revisions '+p.revisions+' · '+p.resultsAck+'/'+p.results+' tool results received');
  setText('frameProof',p.evidence===null?'':'Severity '+p.severity+' · Model selected unit '+p.evidence+' · '+p.evidenceState+(p.evidenceState==='before'?' · Check this earlier frame before sharing.':p.evidenceState==='expected'?' · This reference does not show the defect.':''));
 }
@@ -87,6 +121,8 @@ function draw(){
  canvas.setAttribute('aria-label','Parcelboard sandbox. '+counts+'. One click should add one delivery.');
 }
 function clearReport(){
+ positionEvidence(false);reviewerUnit=null;
+ $('frameControls').hidden=true;$('evidenceChoice').replaceChildren();
  for(const id of ['title','observed','expected','steps'])$(id).value='';
  $('evidenceImage').removeAttribute('src');
  $('evidenceBox').hidden=true;
@@ -125,7 +161,7 @@ function showReport(){
 }
 function currentDraft(){
  if(!ledger.current)return null;
- return {...ledger.current,title:$('title').value,observed:$('observed').value,expected:$('expected').value,
+ return {...ledger.current,evidence_unit:reviewerUnit??ledger.current.evidence_unit,title:$('title').value,observed:$('observed').value,expected:$('expected').value,
   severity:$('level').value,steps:$('steps').value.split('\n').map(s=>s.trim()).filter(Boolean)};
 }
 function previewReport(){
@@ -196,7 +232,14 @@ function updateControls(){
  draw();
 }
 function resetSession(){proof=null;renderProof();clearReport();$('messages').replaceChildren();$('message').value='';setText('messageCount','0 sent');setText('committed','0');ledger=new DraftLedger();frames=new Map();logs=[];$('timeline').replaceChildren();$('reportEmpty').hidden=false;$('report').hidden=true;setText('transcript','Waiting for the model…');setText('units','0');setText('audioCount','0');sampleMode=false;setText('modeTag','LIVE MODE');setText('studioHeading','Capture a walkthrough');fixture.reset();draw()}
-function stop(reason='Stopped · review locally'){const s=state;state=null;if(s){proof.endedAt=new Date().toISOString();proof.stopReason=reason;recordEvent('stopped');clearTimeout(s.connectTimeout);clearTimeout(s.timer);clearTimeout(s.hardTimer);for(const t of [...(s.mic?.getTracks()||[]),...(s.visual?.getTracks()||[])])t.stop();try{s.proc?.disconnect();s.source?.disconnect();s.gain?.disconnect();s.captureCtx?.close().catch(()=>{});s.playCtx?.close().catch(()=>{})}catch{}if(s.ws){try{if(s.ws.readyState===WebSocket.OPEN)s.ws.send(JSON.stringify({type:'session.close'}));s.ws.close(1000,'client_stop')}catch{}}}video.srcObject=null;video.hidden=true;canvas.hidden=false;setStatus(reason);if(s){$('setup').hidden=false;$('setup').append($('status'));setText('modeTag',s.ready?'LIVE SESSION ENDED':'NOT CONNECTED');setText('studioHeading',s.ready?'Review your walkthrough':'Set up live capture');}updateControls()}
+function stop(reason='Stopped · review locally'){const s=state;state=null;if(s){proof.endedAt=new Date().toISOString();proof.stopReason=reason;recordEvent('stopped');clearTimeout(s.connectTimeout);clearTimeout(s.timer);clearTimeout(s.hardTimer);for(const t of [...(s.mic?.getTracks()||[]),...(s.visual?.getTracks()||[])])t.stop();try{s.proc?.disconnect();s.source?.disconnect();s.gain?.disconnect();s.captureCtx?.close().catch(()=>{});s.playCtx?.close().catch(()=>{})}catch{}if(s.ws){try{if(s.ws.readyState===WebSocket.OPEN)s.ws.send(JSON.stringify({type:'session.close'}));s.ws.close(1000,'client_stop')}catch{}}}video.srcObject=null;video.hidden=true;canvas.hidden=false;setStatus(reason);if(s){
+ const review=!!ledger.current;
+ $('setup').hidden=review;
+ if(review)reviewFrames(s);
+ else $('setup').append($('status'));
+ setText('modeTag',s.ready?'SESSION ENDED':'NOT CONNECTED');
+ setText('studioHeading',review?'Review the draft and evidence':'Set up live capture');
+ }updateControls()}
 function captureFrame(){if(isPair()){renderPair()}else if($('source').value==='fixture'){drawFixture(canvas,fixture)}else{if(video.readyState>=2){const c=canvas.getContext('2d'),scale=Math.min(640/video.videoWidth,360/video.videoHeight),w=video.videoWidth*scale,h=video.videoHeight*scale;c.fillStyle='#15191a';c.fillRect(0,0,640,360);c.drawImage(video,(640-w)/2,(360-h)/2,w,h)}else if(!state?.lastFrame)return null}const jpeg=canvas.toDataURL('image/jpeg',.8).split(',')[1];return jpeg}
 function playAudio(s,e){if(!e.audio||!s.playCtx)return;try{const samples=decodePcm(e.audio);if(samples.length===0)return;const ctx=s.playCtx,rate=e.sample_rate===24000?24000:24000,buffer=ctx.createBuffer(1,samples.length,rate);buffer.copyToChannel(samples,0);const node=ctx.createBufferSource();node.buffer=buffer;node.connect(ctx.destination);const at=Math.max(ctx.currentTime+.14,s.nextAudio);s.nextAudio=at+buffer.duration;node.start(at);s.audio++;setText('audioCount',String(s.audio))}catch{log('Model audio chunk could not be played')}}
 function event(s,e){if(state!==s||(!s.ready&&e.type?.startsWith('response.')))return;switch(e.type){
@@ -262,6 +305,7 @@ function event(s,e){if(state!==s||(!s.ready&&e.type?.startsWith('response.')))re
   s.results.set(reply.tool_call_id,ok?ledger.current.revision:null);
   proof.results=s.results.size;
   if(ok){
+   if(!s.complete&&!s.partial)setText('transcript','Draft received through a model tool call.');
    const d=ledger.current;
    proof.revisions=d.revision;proof.severity=d.severity;proof.evidence=d.evidence_unit;
    proof.evidenceState=s.labels.get(d.evidence_unit);
@@ -355,6 +399,10 @@ async function start(){
  s.ws.onopen=()=>{if(state!==s){s.ws.close();return}s.ws.send(JSON.stringify(initMessage(typed?TYPED_PROMPT+(reference()?' This is a controlled local screenshot comparison. The first image is the observed defect. The second is an expected reference. Use a zero-based unit from the observed image for evidence.':''):'')));log('FC duplex initialization sent');};
  s.ws.onmessage=m=>{if(state!==s)return;try{
   const data=JSON.parse(m.data);
+  if(data.type==='session.created'&&typeof data.session_id==='string'&&data.session_id)s.privateId=data.session_id;
+  if(s.privateId&&data.type?.startsWith('response.')&&JSON.stringify([data.call,data.full_text,data.steps]).includes(s.privateId)){
+   stop('Unexpected session data · session stopped');return
+  }
   if(JSON.stringify(data).includes(key)){stop('Unexpected authentication data · session stopped');return}
   event(s,data)
  }catch{log('Invalid server event ignored')}};
@@ -377,6 +425,7 @@ function goToStudio(){
  $('studio').scrollIntoView({block:'start'});
 }
 for(const button of document.querySelectorAll('[data-setup]'))button.addEventListener('click',()=>{
+ positionEvidence(false);
  $('setup').hidden=false;
  $('setup').append($('status'));
  if(sampleMode)$('signal').hidden=true;
@@ -424,7 +473,12 @@ function updateExportHint(){
  setText('exportStatus','');
 }
 $('includeEvidence').addEventListener('change',updateExportHint);
-function reportText(){return markdown(currentDraft(),{sample:sampleMode})}
+function reportText(){
+ const text=markdown(currentDraft(),{sample:sampleMode});
+ if(sampleMode||!ledger.current)return text;
+ return text+'\nModel-selected unit '+ledger.current.evidence_unit+'. '+
+  (reviewerUnit===null?'No reviewer override.':'Reviewer selected unit '+reviewerUnit+' for this export.')+'\n';
+}
 $('copy').addEventListener('click',async()=>{
  try{
   await navigator.clipboard.writeText(reportText());
@@ -446,7 +500,7 @@ $('saveMarkdown').addEventListener('click',()=>{
 $('download').addEventListener('click',()=>{
  const d=currentDraft(),f=$('includeEvidence').checked?frames.get(d.evidence_unit):null;
  const data={project:$('project').value,source:sampleMode?'simulated_sample':'user_session',
-  model:sampleMode?null:MODEL,session:sampleMode?null:proof,report:reportText(),draft:d,evidence_jpeg_base64:f||null};
+  model:sampleMode?null:MODEL,session:sampleMode?null:proof,model_selected_unit:sampleMode?null:ledger.current.evidence_unit,reviewer_selected_unit:reviewerUnit,report:reportText(),draft:d,evidence_jpeg_base64:f||null};
  save(JSON.stringify(data,null,2),'application/json','json');
  setText('exportStatus',f?'JSON download requested with screenshot.':'JSON download requested without screenshot.');
 });

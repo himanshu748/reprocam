@@ -41,6 +41,16 @@ The browser displays provider session details, a shortened local SHA-256 digest 
 
 The [DevSwarm #133 replay](demo/devswarm/proof.json) uses two chronological Chromium captures of the [Plan Inspector UI at d65856b](https://github.com/himanshu748/devswarm/blob/d65856b6a77f5ae38e660168a147a87df9050033/ui/app.html). The local test used read-only synthetic responses. It opened ALPHA, closed it and opened BETA. [Before](demo/devswarm/before.jpg) shows BETA after its response arrived. [After](demo/devswarm/after.jpg) shows ALPHA billing details under the unchanged beta-notifications title after the delayed ALPHA response. No production service or microphone was involved in capturing these views.
 
+### Review a frame after stopping
+
+Choose **Frame for this report** to inspect another captured unit. **Restore model choice** returns to the original selection. Every change resets the screenshot opt-in. Save JSON to keep both the original model unit and any reviewer override. The selected image is attached only when you check **Include this screenshot in JSON**.
+
+### What the DevSwarm replay proves
+
+[The first browser run](https://github.com/himanshu748/reprocam/actions/runs/52943835312) sent 33 units and received 32 commitments, two message acknowledgements and two tool-result acknowledgements. Both drafts selected unit 4, before the change. The final report incorrectly said BETA was closed. ALPHA was the closed plan. The service returned no speech chunks and omitted model/configuration details.
+
+The revised #133 replay supplies the sequence and title/body mismatch to the model and specifies an exact committed after-frame. It tests guided drafting and correction. It cannot establish independent discovery. The workflow keeps every accepted proposal in `drafts.json`, the operator messages and per-revision checks in `receipt.json`, and an untouched post-stop screenshot. No automated reviewer override is made in a hosted run. `transportCompleted` tracks the exchange. `completed` also requires the final draft to pass conservative wording and frame checks. Review all drafts and screenshots, even when the checks pass.
+
 ## Run receipt
 
 [Workflow #52935349052](https://github.com/himanshu748/reprocam/actions/runs/52935349052) · [Original tested commit dbd46e9](https://github.com/himanshu748/reprocam/commit/dbd46e9e18eee218f2552c6d34c776cc85a5303e) · 31 December 2026
@@ -73,7 +83,7 @@ node scripts/browser-session.cjs
 node scripts/browser-session.cjs --pair demo/devswarm/before.jpg demo/devswarm/after.jpg demo/devswarm/request.txt
 ```
 
-The pair arguments are two local image paths and a text file containing the request. Use `--reference` only when the second image shows expected behavior. The DevSwarm pair is chronological. Mock frames are marked and never uploaded. The workflow’s optional `live_browser` switch requires verified credit, a fresh manual run on main, and the repository secret. It allows one connection with a 35-second input cap and a 75-second wall limit. Credit availability is a manual check. Only reviewed synthetic inputs belong in this workflow. Its artifacts contain screen captures of the actual local UI after key clearing and a sanitized receipt. Check `completed`, the stop reason, receipt counts, frame selection and the visible draft before citing a result. Neither browser workflow mode uses a microphone.
+The pair arguments are two local image paths and a text file containing the request. Use `--reference` only when the second image shows expected behavior. The DevSwarm pair is chronological. Mock frames are marked and never uploaded. The workflow’s optional `live_browser` switch requires verified credit, a fresh manual run on main, and the repository secret. It allows one connection with a 35-second input cap and a 75-second wall limit. Credit availability is a manual check. Only reviewed synthetic inputs belong in this workflow. The artifacts include screen captures after key clearing, sanitized drafts and a receipt. A mono WAV is included only when the browser receives and plays valid native speech chunks. It concatenates those chunks without pauses. Absent audio is reported explicitly. Check `completed`, the stop reason, receipt counts, frame selection and the visible draft before citing a result. Neither browser workflow mode uses a microphone.
 
 [ModelBest API documentation](https://platform.modelbest.ai/console/docs/api/o5_5) · [OpenBMB challenge](https://openbmb.cn/docs/en/community/minicpm-o-5-5-innovation-challenge)
 
