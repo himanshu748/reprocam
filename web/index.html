@@ -7,6 +7,7 @@
   <meta name="description" content="Show a UI bug, explain what you expected and review an editable local issue. Try the simulated Parcelboard example without a key or microphone.">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
+  <script type="module" src="archive.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#studio">Skip to studio</a>
@@ -22,12 +23,13 @@
     <div>
       <p class="eyebrow"><span class="dot"></span> UI BUG REPORTS</p>
       <h1 id="headline">Show the bug.<br><em>Get repro steps.</em></h1>
-      <p class="lead">Reproduce a UI bug once. Explain what you expected while ReproCam drafts an issue with steps and a screenshot.</p>
+      <p class="lead">Reproduce a UI bug once. Explain what you expected, then turn the captured screen and your correction into an editable, evidence-linked issue.</p>
       <div class="actions">
-        <button class="primary" data-setup>Set up live capture <span aria-hidden="true">→</span></button>
+        <a class="archive-cta" href="#archive">Replay the real model run <span aria-hidden="true">→</span></a>
+        <button data-setup>Set up live capture</button>
         <button id="sample">Try the sample</button>
       </div>
-      <p class="hint">Live capture uses your ModelBest key. The simulated sample needs no key or mic.</p>
+      <p class="hint">The archived model run and simulated sample need no key or mic. Live capture uses your ModelBest key.</p>
       <a class="case-jump" href="#receipt">See the guided DevSwarm #133 replay <span aria-hidden="true">↓</span></a>
     </div>
     <div class="scene" aria-label="Illustrated example of the Parcelboard bug" role="group">
@@ -167,6 +169,24 @@
         <a href="receipt/devswarm/after.jpg"><img src="receipt/devswarm/after.jpg" width="640" height="360" alt="Open full after screenshot. The same beta-notifications title now sits above ALPHA invoices and payments."></a>
       </figure>
     </div>
+    <section id="archive" class="archive" aria-labelledby="archiveTitle">
+      <div class="row"><div><p class="eyebrow">RECORDED · NOT A NEW MODEL CALL</p><h3 id="archiveTitle">Replay the debugging session</h3></div><a href="https://youtu.be/vsq1N9nVCns">Watch the original demo ↗</a></div>
+      <p>Step through the actual recorded input, model tool proposals, and revision. No API key, screen sharing or microphone required.</p>
+      <p id="archiveStatus" role="status">Loading the archived receipt…</p>
+      <div id="archiveControls" hidden>
+        <div id="archiveSteps" class="archive-steps" role="group" aria-label="Recorded event"></div>
+        <div class="archive-grid">
+          <figure><img id="archiveFrame" src="receipt/devswarm/before.jpg" width="640" height="360" alt=""><figcaption id="archiveCaption"></figcaption></figure>
+          <div class="archive-detail">
+            <p class="eyebrow" id="archiveTime"></p><h4 id="archiveHeading"></h4>
+            <p id="archiveSummary"></p><details id="archivePrompt" hidden><summary>Exact operator message</summary><p id="archivePromptText"></p></details>
+            <div id="archiveDraft" hidden><p class="eyebrow">RECORDED TOOL PROPOSAL</p><h4 id="archiveDraftTitle"></h4><p id="archiveObserved"></p><p id="archiveExpected"></p><ol id="archiveDraftSteps"></ol><p id="archiveSeverity"></p></div>
+          </div>
+        </div>
+        <div class="row archive-nav"><button id="archivePrev">Previous</button><output id="archivePosition" aria-live="polite"></output><button id="archiveNext">Next →</button></div>
+      </div>
+      <p class="method">This was guided drafting, not autonomous bug discovery. The operator supplied the defect and the exact evidence unit. The browser requested MiniCPM-o 5.5; the provider did not echo the model identifier. No native speech was returned in this run.</p>
+    </section>
     <div class="case-result">
       <div>
         <p class="eyebrow">MODEL DRAFT · REVISION 2</p>

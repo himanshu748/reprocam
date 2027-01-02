@@ -1,5 +1,6 @@
 name: Verify ReproCam
 on:
+  pull_request:
   workflow_dispatch:
     inputs:
       real_model:
@@ -23,7 +24,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run browser-test
       - name: Actual ModelBest verification
-        if: inputs.real_model == true
+        if: github.event_name == 'workflow_dispatch' && inputs.real_model == true
         env:
           MODELBEST_API_KEY: ${{ secrets.MODELBEST_API_KEY }}
           REPROCAM_FREE_CREDIT_CONFIRMED: 'true'
@@ -37,6 +38,8 @@ jobs:
             desktop-preview.png
             mobile-preview.png
             sample-preview.png
+            archive-preview.png
+            archive-mobile-preview.png
             replay-evidence/
           if-no-files-found: warn
           retention-days: 7

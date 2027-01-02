@@ -2,9 +2,11 @@
 
 **Show the bug. Get repro steps.** Walk through a UI defect, type or say what should have happened, then review the steps and screenshot. Copy the Markdown or save JSON locally. You decide what to file.
 
-[Try the no-key sample](#try-it-without-a-key) · [Capture your own UI](#capture-your-own-ui) · [Inspect the browser run](https://github.com/himanshu748/reprocam/actions/runs/52945196153)
+[Replay the actual archived run without a key](https://himanshu748.github.io/reprocam/#archive) · [Try the no-key sample](#try-it-without-a-key) · [Capture your own UI](#capture-your-own-ui) · [Inspect the browser run](https://github.com/himanshu748/reprocam/actions/runs/52945196153)
 
 ## Run receipt
+
+The interactive recorded replay shows six source-backed events, including the two exact operator messages and the medium-to-low correction. It runs entirely from published receipt data and screenshots; it is not a new model session. The [original demo video](https://youtu.be/vsq1N9nVCns) remains unchanged.
 
 ### DevSwarm #133 · Right title, wrong project
 
